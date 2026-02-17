@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>ToDo List</h3>
+<input id="task" placeholder="Enter task">
+<button onclick="addTodo()">Add</button>
+<ul id="list"></ul>
+<script>
+var todos = [];
+if (window.localStorage.getItem("todos")) {
+    todos = JSON.parse(window.localStorage.getItem("todos"));
+}
+showTodos();
+function addTodo() {
+    var value = document.getElementById("task").value;
+    todos.push(value);
+    window.localStorage.setItem("todos", JSON.stringify(todos));
+    document.getElementById("task").value = "";
+    showTodos();
+}
+function showTodos() {
+    var ul = document.getElementById("list");
+    ul.textContent = "";  
+    for (var i = 0; i < todos.length; i++) {
+        var li = document.createElement("li");
+        li.innerText = todos[i];
+        ul.appendChild(li);
+    }
+}
+</script>
+
+</body>
+</html>
